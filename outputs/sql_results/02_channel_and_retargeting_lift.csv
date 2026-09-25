@@ -1,0 +1,7 @@
+contact,poutcome,contacts,conversions,conversion_rate_pct,lift_vs_base
+cellular,success,1270,828,65.2,5.79
+telephone,success,103,66,64.08,5.69
+cellular,failure,3952,571,14.45,1.28
+cellular,nonexistent,20922,2454,11.73,1.04
+telephone,failure,300,34,11.33,1.01
+telephone,nonexistent,14641,687,4.69,0.42

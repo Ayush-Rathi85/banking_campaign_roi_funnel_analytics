@@ -1,0 +1,4 @@
+euribor_regime,contacts,avg_euribor3m,avg_emp_var_rate,conversions,conversion_rate_pct
+1. Low Rate (<1.5%),13216,1.16,-2.04,3175,24.02
+2. Mid Rate (1.5-4.0%),296,1.74,-1.72,127,42.91
+3. High Rate (>4.0%),27676,4.82,1.12,1338,4.83

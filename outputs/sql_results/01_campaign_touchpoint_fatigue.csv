@@ -1,0 +1,7 @@
+attempt_bucket,contacts,volume_share_pct,conversions,conversion_rate_pct,calls_per_conversion
+1 call,17642,42.83,2300,13.04,7.7
+2 calls,10570,25.66,1211,11.46,17.5
+3 calls,5341,12.97,574,10.75,27.9
+4-5 calls,4250,10.32,369,8.68,50.4
+6-10 calls,2516,6.11,159,6.32,114.9
+11+ calls,869,2.11,27,3.11,521.3

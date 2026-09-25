@@ -1,0 +1,589 @@
+{
+  "dataset": "UCI Bank Marketing Full Additional (41,188 retail bank outreach records, May 2008 - Nov 2010)",
+  "url": "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip",
+  "validation_design": "Chronological 80/20 out-of-time split (train n=32,950 May 2008-May 2009; holdout test n=8,238 May 2009-Nov 2010)",
+  "n_rows": 41188,
+  "n_train": 32950,
+  "n_test": 8238,
+  "n_conversions": 4640,
+  "base_conv_pct": 11.27,
+  "train_conv_pct": 6.37,
+  "test_conv_pct": 30.83,
+  "cellular_conv_pct": 14.74,
+  "telephone_conv_pct": 5.23,
+  "prev_success_conv_pct": 65.11,
+  "low_euribor_conv_pct": 24.02,
+  "mid_euribor_transitional_n": 296,
+  "mid_euribor_conv_pct": 42.91,
+  "high_euribor_conv_pct": 4.83,
+  "best_model": "Random Forest",
+  "best_auc_clean": 0.7439,
+  "best_ap_clean": 0.5435,
+  "max_auc_clean": 0.7445,
+  "leaky_auc_with_duration": 0.8192,
+  "random_split_macro_leaky_auc": 0.8135,
+  "d1_lift": 2.1,
+  "d1_conv_pct": 64.68,
+  "top3_decile_capture_pct": 51.7,
+  "top5_decile_capture_pct": 74.4,
+  "opt_target_pct": 70,
+  "opt_capture_pct": 90.4,
+  "call_cost_eur": 8.0,
+  "deposit_margin_eur": 120.0,
+  "holdout_opt_profit_eur": 186832.0,
+  "holdout_all_profit_eur": 162912.0,
+  "holdout_profit_gain_eur": 23920.0,
+  "opt_profit_eur": 934115.0,
+  "all_contact_profit_eur": 814520.0,
+  "scaled_profit_gain_eur": 119594.0,
+  "benchmarks": [
+    {
+      "model": "Logistic Regression",
+      "roc_auc": 0.7445,
+      "avg_prec": 0.5171,
+      "precision": 0.4707,
+      "recall": 0.7661,
+      "f1": 0.5832,
+      "train_sec": 0.32
+    },
+    {
+      "model": "Random Forest",
+      "roc_auc": 0.7439,
+      "avg_prec": 0.5435,
+      "precision": 0.5081,
+      "recall": 0.5799,
+      "f1": 0.5416,
+      "train_sec": 1.66
+    },
+    {
+      "model": "LightGBM",
+      "roc_auc": 0.7064,
+      "avg_prec": 0.483,
+      "precision": 0.5771,
+      "recall": 0.4256,
+      "f1": 0.4899,
+      "train_sec": 1.98
+    },
+    {
+      "model": "HistGradBoost",
+      "roc_auc": 0.6785,
+      "avg_prec": 0.4683,
+      "precision": 0.5688,
+      "recall": 0.4087,
+      "f1": 0.4756,
+      "train_sec": 0.84
+    }
+  ],
+  "perm_importance_top": [
+    {
+      "feature": "month",
+      "perm_auc_drop": 0.044
+    },
+    {
+      "feature": "pdays_clean",
+      "perm_auc_drop": 0.0173
+    },
+    {
+      "feature": "was_prev_contacted",
+      "perm_auc_drop": 0.0157
+    },
+    {
+      "feature": "cons.price.idx",
+      "perm_auc_drop": 0.0115
+    },
+    {
+      "feature": "poutcome",
+      "perm_auc_drop": 0.01
+    },
+    {
+      "feature": "cons.conf.idx",
+      "perm_auc_drop": 0.0051
+    },
+    {
+      "feature": "prev_success",
+      "perm_auc_drop": 0.0041
+    },
+    {
+      "feature": "age",
+      "perm_auc_drop": 0.0031
+    },
+    {
+      "feature": "day_of_week",
+      "perm_auc_drop": 0.001
+    },
+    {
+      "feature": "default",
+      "perm_auc_drop": 0.0008
+    }
+  ],
+  "shap_top": [
+    {
+      "feature": "euribor3m",
+      "mean_abs_shap": 0.352
+    },
+    {
+      "feature": "month",
+      "mean_abs_shap": 0.2803
+    },
+    {
+      "feature": "pdays_clean",
+      "mean_abs_shap": 0.1495
+    },
+    {
+      "feature": "cons.price.idx",
+      "mean_abs_shap": 0.1301
+    },
+    {
+      "feature": "cons.conf.idx",
+      "mean_abs_shap": 0.1274
+    },
+    {
+      "feature": "poutcome",
+      "mean_abs_shap": 0.1048
+    },
+    {
+      "feature": "age",
+      "mean_abs_shap": 0.0888
+    },
+    {
+      "feature": "is_cellular",
+      "mean_abs_shap": 0.0826
+    },
+    {
+      "feature": "nr.employed",
+      "mean_abs_shap": 0.0554
+    },
+    {
+      "feature": "emp.var.rate",
+      "mean_abs_shap": 0.045
+    }
+  ],
+  "fatigue": [
+    {
+      "attempt_bucket": "1 call",
+      "contacts": 17642,
+      "volume_share_pct": 42.83,
+      "conversions": 2300,
+      "conversion_rate_pct": 13.04,
+      "calls_per_conversion": 7.7
+    },
+    {
+      "attempt_bucket": "2 calls",
+      "contacts": 10570,
+      "volume_share_pct": 25.66,
+      "conversions": 1211,
+      "conversion_rate_pct": 11.46,
+      "calls_per_conversion": 17.5
+    },
+    {
+      "attempt_bucket": "3 calls",
+      "contacts": 5341,
+      "volume_share_pct": 12.97,
+      "conversions": 574,
+      "conversion_rate_pct": 10.75,
+      "calls_per_conversion": 27.9
+    },
+    {
+      "attempt_bucket": "4-5 calls",
+      "contacts": 4250,
+      "volume_share_pct": 10.32,
+      "conversions": 369,
+      "conversion_rate_pct": 8.68,
+      "calls_per_conversion": 50.4
+    },
+    {
+      "attempt_bucket": "6-10 calls",
+      "contacts": 2516,
+      "volume_share_pct": 6.11,
+      "conversions": 159,
+      "conversion_rate_pct": 6.32,
+      "calls_per_conversion": 114.9
+    },
+    {
+      "attempt_bucket": "11+ calls",
+      "contacts": 869,
+      "volume_share_pct": 2.11,
+      "conversions": 27,
+      "conversion_rate_pct": 3.11,
+      "calls_per_conversion": 521.3
+    }
+  ],
+  "retargeting": [
+    {
+      "contact": "cellular",
+      "poutcome": "success",
+      "contacts": 1270,
+      "conversions": 828,
+      "conversion_rate_pct": 65.2,
+      "lift_vs_base": 5.79
+    },
+    {
+      "contact": "telephone",
+      "poutcome": "success",
+      "contacts": 103,
+      "conversions": 66,
+      "conversion_rate_pct": 64.08,
+      "lift_vs_base": 5.69
+    },
+    {
+      "contact": "cellular",
+      "poutcome": "failure",
+      "contacts": 3952,
+      "conversions": 571,
+      "conversion_rate_pct": 14.45,
+      "lift_vs_base": 1.28
+    },
+    {
+      "contact": "cellular",
+      "poutcome": "nonexistent",
+      "contacts": 20922,
+      "conversions": 2454,
+      "conversion_rate_pct": 11.73,
+      "lift_vs_base": 1.04
+    },
+    {
+      "contact": "telephone",
+      "poutcome": "failure",
+      "contacts": 300,
+      "conversions": 34,
+      "conversion_rate_pct": 11.33,
+      "lift_vs_base": 1.01
+    },
+    {
+      "contact": "telephone",
+      "poutcome": "nonexistent",
+      "contacts": 14641,
+      "conversions": 687,
+      "conversion_rate_pct": 4.69,
+      "lift_vs_base": 0.42
+    }
+  ],
+  "macro": [
+    {
+      "euribor_regime": "1. Low Rate (<1.5%)",
+      "contacts": 13216,
+      "avg_euribor3m": 1.16,
+      "avg_emp_var_rate": -2.04,
+      "conversions": 3175,
+      "conversion_rate_pct": 24.02
+    },
+    {
+      "euribor_regime": "2. Mid Rate (1.5-4.0%)",
+      "contacts": 296,
+      "avg_euribor3m": 1.74,
+      "avg_emp_var_rate": -1.72,
+      "conversions": 127,
+      "conversion_rate_pct": 42.91
+    },
+    {
+      "euribor_regime": "3. High Rate (>4.0%)",
+      "contacts": 27676,
+      "avg_euribor3m": 4.82,
+      "avg_emp_var_rate": 1.12,
+      "conversions": 1338,
+      "conversion_rate_pct": 4.83
+    }
+  ],
+  "monthly": [
+    {
+      "month": "may",
+      "contacts": 13769,
+      "share_of_calls_pct": 33.43,
+      "conversions": 886,
+      "conversion_rate_pct": 6.43
+    },
+    {
+      "month": "jul",
+      "contacts": 7174,
+      "share_of_calls_pct": 17.42,
+      "conversions": 649,
+      "conversion_rate_pct": 9.05
+    },
+    {
+      "month": "aug",
+      "contacts": 6178,
+      "share_of_calls_pct": 15.0,
+      "conversions": 655,
+      "conversion_rate_pct": 10.6
+    },
+    {
+      "month": "jun",
+      "contacts": 5318,
+      "share_of_calls_pct": 12.91,
+      "conversions": 559,
+      "conversion_rate_pct": 10.51
+    },
+    {
+      "month": "nov",
+      "contacts": 4101,
+      "share_of_calls_pct": 9.96,
+      "conversions": 416,
+      "conversion_rate_pct": 10.14
+    },
+    {
+      "month": "apr",
+      "contacts": 2632,
+      "share_of_calls_pct": 6.39,
+      "conversions": 539,
+      "conversion_rate_pct": 20.48
+    },
+    {
+      "month": "oct",
+      "contacts": 718,
+      "share_of_calls_pct": 1.74,
+      "conversions": 315,
+      "conversion_rate_pct": 43.87
+    },
+    {
+      "month": "sep",
+      "contacts": 570,
+      "share_of_calls_pct": 1.38,
+      "conversions": 256,
+      "conversion_rate_pct": 44.91
+    },
+    {
+      "month": "mar",
+      "contacts": 546,
+      "share_of_calls_pct": 1.33,
+      "conversions": 276,
+      "conversion_rate_pct": 50.55
+    },
+    {
+      "month": "dec",
+      "contacts": 182,
+      "share_of_calls_pct": 0.44,
+      "conversions": 89,
+      "conversion_rate_pct": 48.9
+    }
+  ],
+  "segments": [
+    {
+      "job": "retired",
+      "age_band": "60+",
+      "contacts": 785,
+      "conversions": 334,
+      "conversion_rate_pct": 42.55,
+      "lift_vs_base": 3.78
+    },
+    {
+      "job": "student",
+      "age_band": "18-29",
+      "contacts": 677,
+      "conversions": 226,
+      "conversion_rate_pct": 33.38,
+      "lift_vs_base": 2.96
+    },
+    {
+      "job": "admin.",
+      "age_band": "18-29",
+      "contacts": 1622,
+      "conversions": 294,
+      "conversion_rate_pct": 18.13,
+      "lift_vs_base": 1.61
+    },
+    {
+      "job": "technician",
+      "age_band": "18-29",
+      "contacts": 802,
+      "conversions": 122,
+      "conversion_rate_pct": 15.21,
+      "lift_vs_base": 1.35
+    },
+    {
+      "job": "unemployed",
+      "age_band": "30-39",
+      "contacts": 415,
+      "conversions": 58,
+      "conversion_rate_pct": 13.98,
+      "lift_vs_base": 1.24
+    },
+    {
+      "job": "admin.",
+      "age_band": "50-59",
+      "contacts": 1325,
+      "conversions": 179,
+      "conversion_rate_pct": 13.51,
+      "lift_vs_base": 1.2
+    },
+    {
+      "job": "management",
+      "age_band": "30-39",
+      "contacts": 1072,
+      "conversions": 127,
+      "conversion_rate_pct": 11.85,
+      "lift_vs_base": 1.05
+    },
+    {
+      "job": "admin.",
+      "age_band": "30-39",
+      "contacts": 4894,
+      "conversions": 574,
+      "conversion_rate_pct": 11.73,
+      "lift_vs_base": 1.04
+    },
+    {
+      "job": "retired",
+      "age_band": "50-59",
+      "contacts": 826,
+      "conversions": 95,
+      "conversion_rate_pct": 11.5,
+      "lift_vs_base": 1.02
+    },
+    {
+      "job": "services",
+      "age_band": "18-29",
+      "contacts": 721,
+      "conversions": 81,
+      "conversion_rate_pct": 11.23,
+      "lift_vs_base": 1.0
+    },
+    {
+      "job": "self-employed",
+      "age_band": "30-39",
+      "contacts": 566,
+      "conversions": 63,
+      "conversion_rate_pct": 11.13,
+      "lift_vs_base": 0.99
+    },
+    {
+      "job": "technician",
+      "age_band": "30-39",
+      "contacts": 3364,
+      "conversions": 374,
+      "conversion_rate_pct": 11.12,
+      "lift_vs_base": 0.99
+    }
+  ],
+  "deciles": [
+    {
+      "decile": "D1",
+      "contacts": 824,
+      "call_attempts": 1365,
+      "conversions": 533,
+      "conv_rate": 0.646845,
+      "conv_rate_pct": 64.68,
+      "lift": 2.1,
+      "cum_conv_capture_pct": 21.0,
+      "decile_profit_eur": 53040.0,
+      "cum_profit_eur": 53040.0,
+      "scaled_cum_profit_eur": 265187.0
+    },
+    {
+      "decile": "D2",
+      "contacts": 824,
+      "call_attempts": 1543,
+      "conversions": 453,
+      "conv_rate": 0.549757,
+      "conv_rate_pct": 54.98,
+      "lift": 1.78,
+      "cum_conv_capture_pct": 38.8,
+      "decile_profit_eur": 42016.0,
+      "cum_profit_eur": 95056.0,
+      "scaled_cum_profit_eur": 475257.0
+    },
+    {
+      "decile": "D3",
+      "contacts": 824,
+      "call_attempts": 1448,
+      "conversions": 327,
+      "conv_rate": 0.396845,
+      "conv_rate_pct": 39.68,
+      "lift": 1.29,
+      "cum_conv_capture_pct": 51.7,
+      "decile_profit_eur": 27656.0,
+      "cum_profit_eur": 122712.0,
+      "scaled_cum_profit_eur": 613530.0
+    },
+    {
+      "decile": "D4",
+      "contacts": 823,
+      "call_attempts": 1621,
+      "conversions": 302,
+      "conv_rate": 0.36695,
+      "conv_rate_pct": 36.7,
+      "lift": 1.19,
+      "cum_conv_capture_pct": 63.6,
+      "decile_profit_eur": 23272.0,
+      "cum_profit_eur": 145984.0,
+      "scaled_cum_profit_eur": 729885.0
+    },
+    {
+      "decile": "D5",
+      "contacts": 824,
+      "call_attempts": 1511,
+      "conversions": 275,
+      "conv_rate": 0.333738,
+      "conv_rate_pct": 33.37,
+      "lift": 1.08,
+      "cum_conv_capture_pct": 74.4,
+      "decile_profit_eur": 20912.0,
+      "cum_profit_eur": 166896.0,
+      "scaled_cum_profit_eur": 834439.0
+    },
+    {
+      "decile": "D6",
+      "contacts": 824,
+      "call_attempts": 1553,
+      "conversions": 268,
+      "conv_rate": 0.325243,
+      "conv_rate_pct": 32.52,
+      "lift": 1.05,
+      "cum_conv_capture_pct": 85.0,
+      "decile_profit_eur": 19736.0,
+      "cum_profit_eur": 186632.0,
+      "scaled_cum_profit_eur": 933115.0
+    },
+    {
+      "decile": "D7",
+      "contacts": 823,
+      "call_attempts": 2060,
+      "conversions": 139,
+      "conv_rate": 0.168894,
+      "conv_rate_pct": 16.89,
+      "lift": 0.55,
+      "cum_conv_capture_pct": 90.4,
+      "decile_profit_eur": 200.0,
+      "cum_profit_eur": 186832.0,
+      "scaled_cum_profit_eur": 934115.0
+    },
+    {
+      "decile": "D8",
+      "contacts": 824,
+      "call_attempts": 1943,
+      "conversions": 94,
+      "conv_rate": 0.114078,
+      "conv_rate_pct": 11.41,
+      "lift": 0.37,
+      "cum_conv_capture_pct": 94.1,
+      "decile_profit_eur": -4264.0,
+      "cum_profit_eur": 182568.0,
+      "scaled_cum_profit_eur": 912796.0
+    },
+    {
+      "decile": "D9",
+      "contacts": 824,
+      "call_attempts": 2218,
+      "conversions": 86,
+      "conv_rate": 0.104369,
+      "conv_rate_pct": 10.44,
+      "lift": 0.34,
+      "cum_conv_capture_pct": 97.5,
+      "decile_profit_eur": -7424.0,
+      "cum_profit_eur": 175144.0,
+      "scaled_cum_profit_eur": 875677.0
+    },
+    {
+      "decile": "D10",
+      "contacts": 824,
+      "call_attempts": 2474,
+      "conversions": 63,
+      "conv_rate": 0.076456,
+      "conv_rate_pct": 7.65,
+      "lift": 0.25,
+      "cum_conv_capture_pct": 100.0,
+      "decile_profit_eur": -12232.0,
+      "cum_profit_eur": 162912.0,
+      "scaled_cum_profit_eur": 814520.0
+    }
+  ]
+}
