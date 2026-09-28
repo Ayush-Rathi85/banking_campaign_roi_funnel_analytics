@@ -1,0 +1,16 @@
+-- Power BI DAX Measures — Retail Banking Campaign Funnel & ROI Analytics
+Total Outreach Contacts = COUNTROWS(fact_campaign_contacts)
+Total Term Deposit Conversions = SUM(fact_campaign_contacts[converted])
+Conversion Rate (%) = DIVIDE([Total Term Deposit Conversions], [Total Outreach Contacts], 0)
+Total Call Attempts = SUM(fact_campaign_contacts[campaign])
+Calls per Conversion = DIVIDE([Total Call Attempts], [Total Term Deposit Conversions], 0)
+Cellular Conversion Rate (%) = CALCULATE([Conversion Rate (%)], fact_campaign_contacts[contact] = "cellular")
+Telephone Conversion Rate (%) = CALCULATE([Conversion Rate (%)], fact_campaign_contacts[contact] = "telephone")
+Prior Success Retargeting Rate (%) = CALCULATE([Conversion Rate (%)], fact_campaign_contacts[poutcome] = "success")
+Low-Euribor (<1.5%) Conversion (%) = CALCULATE([Conversion Rate (%)], dim_macro_economy[euribor_regime] = "1. Low Rate (<1.5%)")
+Estimated Campaign Cost (€) = [Total Outreach Contacts] * 8
+Estimated Deposit Margin (€) = [Total Term Deposit Conversions] * 120
+Campaign Net Profit (€) = [Estimated Deposit Margin (€)] - [Estimated Campaign Cost (€)]
+Campaign ROI (%) = DIVIDE([Campaign Net Profit (€)], [Estimated Campaign Cost (€)], 0)
+Priority-Tier Contacts = CALCULATE(COUNTROWS(fact_propensity_scores), fact_propensity_scores[target_tier] = "Priority")
+Priority-Tier Conversion Rate (%) = CALCULATE([Conversion Rate (%)], fact_propensity_scores[target_tier] = "Priority")

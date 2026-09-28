@@ -1,0 +1,36 @@
+// Tableau FIXED LOD Expressions — Retail Banking Marketing Funnel & ROI Analytics
+// 1. Portfolio Baseline Conversion Rate
+{ FIXED : AVG([converted]) }
+
+// 2. Segment Conversion Lift vs. Baseline
+AVG([converted]) / MAX({ FIXED : AVG([converted]) })
+
+// 3. Channel Conversion Share
+SUM([converted]) / MAX({ FIXED : SUM([converted]) })
+
+// 4. Euribor Rate Regime Conversion Rate
+{ FIXED [euribor_regime] : AVG([converted]) }
+
+// 5. Contact Fatigue Cost per Conversion (€8/call)
+(SUM([campaign]) * 8) / MAX(SUM([converted]), 1)
+
+// 6. Net Profit per Contact (€120 Margin - €8 Cost)
+(AVG([converted]) * 120) - 8
+
+// 7. Monthly Share of Total Outreach Volume
+COUNTD([contact_id]) / MAX({ FIXED : COUNTD([contact_id]) })
+
+// 8. Retargeting Lift Flag
+IF [poutcome] = "success" THEN "Prior Converter" ELSE "Cold / Prior Non-Converter" END
+
+// 9. High-Confidence Propensity Flag (>= 0.50)
+IF [pred_propensity] >= 0.50 THEN "Call" ELSE "Suppress (Save Cost)" END
+
+// 10. Job x Age Cohort Average Propensity
+{ FIXED [job], [age_band] : AVG([pred_propensity]) }
+
+// 11. Cumulative Conversion Capture (%)
+RUNNING_SUM(SUM([converted])) / TOTAL(SUM([converted]))
+
+// 12. Call Cap Savings Flag (Suppress >3 Attempts)
+IF [campaign] > 3 THEN "Over-Contacted Waste" ELSE "Within 3-Call Cap" END
